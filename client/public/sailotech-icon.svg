@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="-152 370 63 100">
+<style type="text/css">
+	.st0{fill:#5E534C;}
+	.st1{fill:#483D42;}
+	.st2{fill:#766860;}
+	.st3{fill:#E7B022;}
+	.st4{fill:#E7AE22;}
+	.st5{fill:#D99028;}
+	.st6{fill:#F8D131;}
+</style>
+<g id="Logo_Symbol">
+	<polyline class="st0" points="-150.3,451.3 -89.2,415 -89.2,390.4 -150.3,426.6 		"/>
+	<polygon class="st1" points="-89.2,415 -89.2,390.4 -112.2,404 		"/>
+	<polygon class="st1" points="-150.3,426.6 -150.3,451.3 -124.6,436.1 		"/>
+	<polyline class="st2" points="-150.3,451.3 -119.8,469.6 -119.8,444.9 -150.3,426.7 		"/>
+	<polygon class="st2" points="-119.9,397.1 -89.2,415.1 -89.2,390.4 -119.9,372.4 		"/>
+	<polygon class="st3" points="-119.8,397.1 -150.3,415.1 -150.3,390.4 -119.8,372.4 		"/>
+	<polyline class="st4" points="-89.2,451.3 -119.9,469.6 -119.9,444.9 -89.2,426.7 		"/>
+	<polygon class="st5" points="-150.3,390.4 -150.3,415.1 -124.5,399.8 		"/>
+	<polygon class="st5" points="-89.2,451.3 -89.2,426.7 -112.2,440.4 		"/>
+	<polyline class="st6" points="-89.2,451.3 -150.3,415 -150.3,390.4 -89.2,426.6 		"/>
+</g>
+</svg>

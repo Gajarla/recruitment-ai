@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+data/app.db
+data/app.db-journal
+data/candidate-profiles/*
+data/jds/*
+data/shortlisted/*
+data/rejected/*
+data/summary/*
+!data/candidate-profiles/.gitkeep
+!data/jds/.gitkeep
+!data/shortlisted/.gitkeep
+!data/rejected/.gitkeep
+!data/summary/.gitkeep
