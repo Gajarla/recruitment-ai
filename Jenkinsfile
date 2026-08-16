@@ -38,19 +38,19 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-    steps {
-        script {
-            def scannerHome = tool 'SonarScanner'
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
 
-            withSonarQubeEnv(
-                installationName: 'SonarQube',
-                credentialsId: 'sonarqube-token'
-            ) {
-                bat "\"${scannerHome}\\bin\\sonar-scanner.bat\" -Dsonar.token=%SONAR_AUTH_TOKEN%"
+                    withSonarQubeEnv(
+                        installationName: 'SonarQube',
+                        credentialsId: 'sonarqube-token'
+                    ) {
+                        bat "\"${scannerHome}\\bin\\sonar-scanner.bat\" -Dsonar.token=%SONAR_AUTH_TOKEN%"
+                    }
+                }
             }
         }
-    }
-}
 
         stage('Quality Gate') {
             steps {
@@ -59,33 +59,48 @@ pipeline {
                 }
             }
         }
+
         stage('Test Production Access') {
-    steps {
-        bat '''
-            echo ========================================
-            echo Testing Production Access
-            echo ========================================
+            steps {
+                bat '''
+                    echo ========================================
+                    echo Testing Production Access
+                    echo ========================================
 
-            echo.
-            echo Checking production folder...
-            dir E:\\Apps\\recruitment-ai
+                    echo.
+                    echo [1] Checking production folder...
+                    if not exist "E:\\Apps\\recruitment-ai" (
+                        echo ERROR: Production folder not found!
+                        exit /b 1
+                    )
 
-            echo.
-            echo Checking NSSM...
-            "E:\\nssm-2.24\\nssm-2.24\\win64\\nssm.exe" status RecruitmentAI
+                    dir E:\\Apps\\recruitment-ai
 
-            echo.
-            echo Checking port 4010...
-            powershell -Command "Test-NetConnection 127.0.0.1 -Port 4010"
+                    echo.
+                    echo [2] Checking NSSM...
+                    "E:\\nssm-2.24\\nssm-2.24\\win64\\nssm.exe" status RecruitmentAI
 
-            echo.
-            echo ========================================
-            echo Production Access Test Completed
-            echo ========================================
-        '''
-    }
-}
-        
+                    if errorlevel 1 (
+                        echo ERROR: RecruitmentAI service check failed!
+                        exit /b 1
+                    )
+
+                    echo.
+                    echo [3] Checking port 4010...
+                    powershell -NoProfile -Command "$r = Test-NetConnection 127.0.0.1 -Port 4010 -WarningAction SilentlyContinue; if (-not $r.TcpTestSucceeded) { exit 1 }"
+
+                    if errorlevel 1 (
+                        echo ERROR: Port 4010 is not reachable!
+                        exit /b 1
+                    )
+
+                    echo.
+                    echo ========================================
+                    echo Production Access Test PASSED
+                    echo ========================================
+                '''
+            }
+        }
 
         stage('Check Build Output') {
             steps {
