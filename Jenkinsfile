@@ -59,6 +59,33 @@ pipeline {
                 }
             }
         }
+        stage('Test Production Access') {
+    steps {
+        bat '''
+            echo ========================================
+            echo Testing Production Access
+            echo ========================================
+
+            echo.
+            echo Checking production folder...
+            dir E:\\Apps\\recruitment-ai
+
+            echo.
+            echo Checking NSSM...
+            "E:\\nssm-2.24\\nssm-2.24\\win64\\nssm.exe" status RecruitmentAI
+
+            echo.
+            echo Checking port 4010...
+            powershell -Command "Test-NetConnection 127.0.0.1 -Port 4010"
+
+            echo.
+            echo ========================================
+            echo Production Access Test Completed
+            echo ========================================
+        '''
+    }
+}
+        
 
         stage('Check Build Output') {
             steps {
