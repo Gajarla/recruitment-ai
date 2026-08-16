@@ -38,16 +38,19 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-            steps {
-                script {
-                    def scannerHome = tool 'SonarScanner'
+    steps {
+        script {
+            def scannerHome = tool 'SonarScanner'
 
-                    withSonarQubeEnv('SonarQube') {
-                        bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
-                    }
-                }
+            withSonarQubeEnv(
+                installationName: 'SonarQube',
+                credentialsId: 'sonarqube-token'
+            ) {
+                bat "\"${scannerHome}\\bin\\sonar-scanner.bat\" -Dsonar.token=%SONAR_AUTH_TOKEN%"
             }
         }
+    }
+}
 
         stage('Quality Gate') {
             steps {
