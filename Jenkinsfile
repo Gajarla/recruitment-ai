@@ -1,5 +1,4 @@
 pipeline {
-
     agent any
 
     stages {
@@ -21,74 +20,46 @@ pipeline {
 
         stage('Check Node.js') {
             steps {
-                bat '''
-                    echo ================================
-                    echo Checking Node.js
-                    echo ================================
-                    node -v
-
-                    echo ================================
-                    echo Checking npm
-                    echo ================================
-                    npm -v
-                '''
+                bat 'node -v'
+                bat 'npm -v'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat '''
-                    echo ================================
-                    echo Installing dependencies
-                    echo ================================
-                    npm ci
-                '''
+                bat 'npm ci'
             }
         }
 
         stage('Build Application') {
             steps {
-                bat '''
-                    echo ================================
-                    echo Building Application
-                    echo ================================
-                    npm run build
-                '''
+                bat 'npm run build'
             }
         }
 
         stage('SonarQube Analysis') {
-    steps {
-        script {
-            def scannerHome = tool 'SonarScanner'
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
 
-            withSonarQubeEnv('SonarQube') {
-                withCredentials([
-                    string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')
-                ]) {
-                    bat """
-                        "${scannerHome}\\bin\\sonar-scanner.bat" -Dsonar.token=%SONAR_TOKEN%
-                    """
+                    withSonarQubeEnv('SonarQube') {
+                        bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
+                    }
                 }
             }
         }
-    }
-}
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
 
         stage('Check Build Output') {
             steps {
-                bat '''
-                    echo ================================
-                    echo Checking dist folder
-                    echo ================================
-
-                    if not exist dist (
-                        echo ERROR: dist folder was not created
-                        exit /b 1
-                    )
-
-                    dir dist
-                '''
+                bat 'dir dist'
             }
         }
     }
